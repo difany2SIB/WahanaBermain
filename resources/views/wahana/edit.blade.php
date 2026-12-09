@@ -72,7 +72,7 @@
             </div>
         @endif
 
-        <form action="{{ route('wahana.update', $wahana->id) }}" method="POST">
+        <form action="{{ route('wahana.update', $wahana->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
@@ -98,6 +98,11 @@
             <input type="text" name="jam_operasional"
                    value="{{ old('jam_operasional', $wahana->jam_operasional) }}"
                    required>
+
+            <label>Tambahkan Foto Wahana</label>
+            <input type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple>
+
+<small>Pilih foto JPG, JPEG, atau WEBP. Maksimal 2 MB untuk setiap foto. Foto lama tidak akan terhapus.</small>
 
             <button type="submit">Simpan Perubahan</button>
             <a href="{{ route('wahana.index') }}" class="kembali">Kembali</a>

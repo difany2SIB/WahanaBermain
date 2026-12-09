@@ -132,6 +132,11 @@
                     <strong>Jam Operasional:</strong><br>
                     {{ $item->jam_operasional }}
                 </p>
+
+                <a href="{{ route('wahana.guest.show', $item->id) }}"
+   style="display: inline-block; margin-top: 10px; padding: 10px 15px; background: #2563eb; color: white; text-decoration: none; border-radius: 5px;">
+    Lihat Detail
+</a>
             </div>
         @empty
             <div class="kosong">

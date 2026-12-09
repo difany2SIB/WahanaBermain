@@ -67,6 +67,38 @@
             {{ $wahana->jam_operasional }}
         </div>
 
+        <div class="data">
+    <strong>Foto Wahana:</strong>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px;">
+        @forelse ($wahana->images as $image)
+            <div style="width: 180px;">
+                <img
+                    src="{{ asset('storage/' . $image->image_path) }}"
+                    alt="Foto {{ $wahana->nama_wahana }}"
+                    style="width: 100%; height: 130px; object-fit: cover; border-radius: 8px;"
+                >
+
+                <form
+                    action="{{ route('wahana.images.destroy', [$wahana->id, $image->id]) }}"
+                    method="POST"
+                    onsubmit="return confirm('Yakin ingin menghapus foto ini?')"
+                    style="margin-top: 8px;"
+                >
+                    @csrf
+                    @method('DELETE')
+
+                    <button type="submit" style="background: #dc2626; color: white; padding: 7px 10px; border: none; border-radius: 5px; cursor: pointer;">
+                        Hapus Foto
+                    </button>
+                </form>
+            </div>
+        @empty
+            <p>Belum ada foto untuk wahana ini.</p>
+        @endforelse
+    </div>
+</div>
+
         <a href="{{ route('wahana.index') }}" class="tombol">
             Kembali
         </a>

@@ -73,7 +73,7 @@
             </div>
         @endif
 
-        <form action="{{ route('wahana.store') }}" method="POST">
+        <form action="{{ route('wahana.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <label>Nama Wahana</label>
@@ -95,6 +95,11 @@
             <input type="text" name="jam_operasional"
                    placeholder="Contoh: 09.00 - 17.00"
                    value="{{ old('jam_operasional') }}" required>
+
+            <label>Foto Wahana (Bisa Memilih Beberapa Foto)</label>
+            <input type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple>
+
+            <small>Pilih foto JPG, JPEG, atau WEBP. Maksimal 2 MB untuk setiap foto.</small>
 
             <button type="submit">Simpan Wahana</button>
             <a href="{{ route('wahana.index') }}" class="kembali">Kembali</a>

@@ -17,13 +17,27 @@ class AdminAuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->route('dashboard')
-                ->with('success', 'Berhasil login.');
+            if (Auth::user()->role === 'admin') {
+                return redirect()->route('dashboard')
+                    ->with('success', 'Berhasil login sebagai Admin.');
+            }
+
+            if (Auth::user()->role === 'customer') {
+                return redirect()->route('customer.dashboard')
+                    ->with('success', 'Berhasil login sebagai Customer.');
+            }
+
+            Auth::logout();
+
+            return redirect()->route('admin.login')
+                ->withErrors([
+                    'email' => 'Role akun tidak dikenali.',
+                ]);
         }
 
         return back()
             ->withErrors([
-                'email' => 'Email atau password tidak sesuai.'
+                'email' => 'Email atau password tidak sesuai.',
             ])
             ->onlyInput('email');
     }
@@ -39,4 +53,3 @@ class AdminAuthController extends Controller
             ->with('success', 'Berhasil logout.');
     }
 }
-

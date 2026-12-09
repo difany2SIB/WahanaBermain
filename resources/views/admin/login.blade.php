@@ -114,6 +114,22 @@
                 </button>
             </form>
 
+                        <div class="text-center mt-3 mb-3">
+                <span class="login-description">atau</span>
+            </div>
+
+            <a href="{{ route('google.login') }}"
+               class="btn btn-outline-dark w-100"
+               style="padding: 12px; border-radius: 9px; font-weight: 600;">
+
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                     alt="Google"
+                     width="20"
+                     style="margin-right: 8px; vertical-align: middle;">
+
+                Login With Google
+            </a>
+
             <p class="text-center login-description mt-4 mb-0">
                 &copy; {{ date('Y') }} Wahana Bermain
             </p>

@@ -11,18 +11,27 @@
 <body>
 
     <main class="content">
-        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
-            <div class="container-fluid">
-                <h4 class="mb-0">Dashboard Admin</h4>
 
-                <form action="{{ route('admin.logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-danger btn-sm">
-                        Logout
-                    </button>
-                </form>
-            </div>
-        </nav>
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+    <div class="container-fluid">
+        <h4 class="mb-0">Dashboard Admin</h4>
+
+        <div class="d-flex align-items-center gap-3">
+            <span>
+                {{ Auth::user()->name }}
+                ({{ ucfirst(Auth::user()->role) }})
+            </span>
+
+            <form action="{{ route('admin.logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="btn btn-outline-danger btn-sm">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
 
         <div class="container-fluid px-4">
             <h2 class="mb-2">Selamat Datang, Admin!</h2>
